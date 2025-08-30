@@ -298,6 +298,34 @@
                  
                 </div>
                 <!-- /.tab-content -->
+                 <hr>
+                 <br>
+                 <h2 class="card-title">Comments {{ all_user_comments_count }}</h2>
+                  <br>
+                   <br>
+
+                 <!-- comments start here -->
+                  {% for comment in  all_user_comments %}
+                    <!-- Comment -->
+                    <div class="post">
+                      <div class="user-block">
+                        <img class="img-circle img-bordered-sm" src="{{ comment.user.profile.profile_picture_url}}" alt="user image">
+                        <span class="username">
+                          <a href="#">{{ comment.user.profile.full_name }}</a>
+                          <a href="#" class="float-right btn-tool"><i class="fas fa-times"></i></a>
+                        </span>
+                        <span class="description">Shared publicly - {{ comment.created_at | timesince }}</span>
+                      </div>
+                      <!-- /.user-block -->
+                      <p>
+                       {{ comment.comment }}
+                      </p>
+
+                    </div>
+                    <!-- /.post -->
+                     {% endfor %}
+
+
               </div><!-- /.card-body -->
             </div>
             <!-- /.card -->

@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
+from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
 from django.views.generic import View, ListView, DetailView
 from django.contrib.auth.decorators import login_not_required
@@ -9,6 +10,7 @@ from .models import Profile
 # from notifications.models import Notifiction 
 from teams.models import Team
 from .forms import RegisterForm
+from comments.models import Comment
 
 
 # user registration
@@ -109,7 +111,22 @@ class ProfileDetailView(DetailView):
         paginator = Paginator(user_projects, 3)
         page_number = self.request.GET.get('page')
         page_obj  = paginator.get_page(page_number)
-        
+
+        # setting up  users comment
+        user_comments = profile.user.comments.all()
+        project_content_type = ContentType.objects.get_for_model(Project)
+        project_comments = Comment.objects.filter(
+            content_type= project_content_type,
+            object_id__in=[str(id) for id in user_projects.values_list('id', flat=True)]            
+        )
+
+        # combining comments
+        all_user_comments = (user_comments | project_comments).distinct()
+
+
+         
+        context["all_user_comments"] = all_user_comments
+        context["all_user_comments_count"] = all_user_comments.count()
         context["latest_notifications"] = latest_notifications[:3]
         context["notification_count"] = latest_notifications.count()
         context["header_text"] = "Profile"
