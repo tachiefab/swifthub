@@ -129,6 +129,14 @@ class ProfileDetailView(DetailView):
         comments  = comment_paginator.get_page(comment_page_number)
 
 
+        #user tasks
+        user_tasks = Task.objects.for_user(profile.user)
+        task_paginator = Paginator(user_tasks, 5)
+        task_page_number = self.request.GET.get('task_page')
+        tasks  = task_paginator.get_page(task_page_number)
+
+
+
          
         context["comments"] = comments
         context["all_user_comments_count"] = all_user_comments.count()
@@ -138,7 +146,8 @@ class ProfileDetailView(DetailView):
         context["title"] = f"{profile.full_name}'s Profile"
 
         # user tasks and project count 
-        context["user_tasks_count"] = Task.objects.for_user(profile.user).count()
+        context["user_tasks_count"] = user_tasks.count()
+        context["tasks"] = tasks
         
         context["user_projects_count"] = user_projects.count()
         context["page_obj"] = page_obj
