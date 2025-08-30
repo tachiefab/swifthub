@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-# from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
 from django.views.generic import View, ListView, DetailView
 from django.contrib.auth.decorators import login_not_required
 from projects.models import Project
@@ -103,7 +103,12 @@ class ProfileDetailView(DetailView):
         context = super(ProfileDetailView, self).get_context_data(**kwargs)
         # if self.request.user.is_authenticated:
         latest_notifications = self.request.user.notifications.unread(self.request.user)    
-        user_projects = Project.objects.for_user(profile.user)        
+        user_projects = Project.objects.for_user(profile.user)  
+
+        # setting pagination for user projects
+        paginator = Paginator(user_projects, 3)
+        page_number = self.request.GET.get('page')
+        page_obj  = paginator.get_page(page_number)
         
         context["latest_notifications"] = latest_notifications[:3]
         context["notification_count"] = latest_notifications.count()
@@ -114,6 +119,6 @@ class ProfileDetailView(DetailView):
         context["user_tasks_count"] = Task.objects.for_user(profile.user).count()
         
         context["user_projects_count"] = user_projects.count()
-        context["user_projects"] = user_projects
+        context["page_obj"] = page_obj
         return context
    
