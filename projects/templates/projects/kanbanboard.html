@@ -51,6 +51,11 @@
                 <h5 class="card-title">{{ task.name }}</h5>
                 <div class="card-tools">
                 <a href="#" class="btn btn-tool btn-link task-counter"></a>
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
+
                 <a href="#" class="btn btn-tool">
                     <i class="fas fa-pen"></i>
                 </a>
@@ -87,6 +92,11 @@
             <h5 class="card-title">{{ task.name }}</h5>
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
+
               <a href="#" class="btn btn-tool">
                 <i class="fas fa-pen"></i>
               </a>
@@ -122,6 +132,11 @@
             <h5 class="card-title">{{ task.name }}</h5>
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
+
               <a href="#" class="btn btn-tool">
                 <i class="fas fa-pen"></i>
               </a>
@@ -155,6 +170,11 @@
             <h5 class="card-title">{{ task.name }}</h5>
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
+
               <a href="#" class="btn btn-tool">
                 <i class="fas fa-pen"></i>
               </a>
@@ -300,6 +320,9 @@
                 <h5 class="card-title">${taskName}</h5>
                 <div class="card-tools">
                 <a href="#" class="btn btn-tool btn-link task-counter"></a>
+                  <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
                 <a href="#" class="btn btn-tool">
                     <i class="fas fa-pen"></i>
                 </a>
@@ -362,7 +385,7 @@
     let currentTaskId = null;
 
    // event delegation to handle clicks on the pencil
-   const kanbanBoard = document.getElementById('board-container');
+   /*const kanbanBoard = document.getElementById('board-container');
    kanbanBoard.addEventListener("click", function(event){
     if (event.target.closest('.fa-pen')){
       const taskCard = event.target.closest('.task-card');
@@ -372,6 +395,24 @@
       openTaskModal(taskId)
     }
    });
+*/
+
+  const kanbanBoard = document.getElementById('board-container');
+   kanbanBoard.addEventListener("click", function(event){
+
+    const targetIcon = event.target.closest('i');
+    if (targetIcon){
+      const taskCard = event.target.closest('.task-card');
+      const taskId = taskCard.getAttribute("data-task-id");
+      if(targetIcon.classList.contains('fa-user-plus')){
+        alert("User assignment button is clicked");
+      } else if (targetIcon.classList.contains('fa-pen')){
+        //open modal here
+      openTaskModal(taskId)
+      }
+    }  
+   });
+
 
 
     //open modal

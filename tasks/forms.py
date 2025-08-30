@@ -1,4 +1,5 @@
 from django import forms
+from django.contrib.auth.models import User
 from tempus_dominus.widgets import DatePicker
 from .models import Task
 from projects.utils import STATUS_CHOICES, PRIORITY_CHOICES
