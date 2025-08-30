@@ -44,3 +44,23 @@ class TaskUpdateForm(forms.ModelForm):
     class Meta:
         model = Task
         fields = ['name', 'description', 'priority', 'start_date', 'due_date']
+
+
+class TaskUserAssignmentForm(forms.ModelForm):
+    task_id = forms.CharField(
+        widget=forms.HiddenInput(),
+        required=True
+    )
+
+    user_assigned_to = forms.ModelChoiceField(
+        label=False,
+        required=True,
+        queryset= User.objects.all(),
+        empty_label= 'Select User',
+        widget=forms.Select(
+            attrs={'class': 'form-control'}
+        ),
+    )
+    class Meta:
+        model = Task
+        fields = ['task_id', 'user_assigned_to']

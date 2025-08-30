@@ -4,7 +4,7 @@ import json
 from django.http import JsonResponse
 from .models import Task
 from projects.models import Project
-from .forms import TaskUpdateForm
+from .forms import TaskUpdateForm, TaskUserAssignmentForm
 
 
 @require_POST
@@ -98,5 +98,16 @@ def update_task(request, task_id):
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
 
 
-    
+def assign_user_to_task(request, task_id):
+    task = get_object_or_404(Task, id=task_id)
+    if request.method == "POST":
+       form = TaskUserAssignmentForm(request.POST, instance=task)
+       if form.is_valid():
+        #    save form
+        task = form.save()
+        return JsonResponse({'success': True})          
+
+    return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
+
+
    
