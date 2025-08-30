@@ -197,7 +197,7 @@
   </div>
 
   {% include "tasks/task_update_modal.html" %}
-
+   {% include "tasks/team_member_task_assignment_modal.html" %}
 
 {% endblock  %}
 
@@ -405,13 +405,20 @@
       const taskCard = event.target.closest('.task-card');
       const taskId = taskCard.getAttribute("data-task-id");
       if(targetIcon.classList.contains('fa-user-plus')){
-        alert("User assignment button is clicked");
+        
+        //open task assignment modal
+        openTeamMemberAssignmentModal()
       } else if (targetIcon.classList.contains('fa-pen')){
         //open modal here
       openTaskModal(taskId)
       }
     }  
    });
+
+   function openTeamMemberAssignmentModal(){
+    //alert("User assignment button is clicked");
+    $('#taskAssignmentModal').modal('show');
+   }
 
 
 

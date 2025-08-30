@@ -8,7 +8,7 @@ from .models import Project
 from .forms import ProjectForm, AttachmentForm
 from comments.models import Comment
 from comments.forms import CommentForm
-from tasks.forms import TaskUpdateForm
+from tasks.forms import TaskUpdateForm, TaskUserAssignmentForm
 
 from notifications.tasks import create_notification
 
@@ -270,6 +270,7 @@ class KanbanBoardView(DetailView):
         context["in_progress_tasks"] = project.tasks.filter(status="In Progress").upcoming()
         context["completed_tasks"] = project.tasks.filter(status="Completed").upcoming()
         context['form'] = TaskUpdateForm()
+        context['task_assignment_form'] = TaskUserAssignmentForm()
         
         return context
 
