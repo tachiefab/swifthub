@@ -305,7 +305,7 @@
                    <br>
 
                  <!-- comments start here -->
-                  {% for comment in  all_user_comments %}
+                  {% for comment in  comments %}
                     <!-- Comment -->
                     <div class="post">
                       <div class="user-block">
@@ -324,6 +324,8 @@
                     </div>
                     <!-- /.post -->
                      {% endfor %}
+
+                      {% include "comments/comment_paginator.html" %}
 
 
               </div><!-- /.card-body -->

@@ -123,9 +123,14 @@ class ProfileDetailView(DetailView):
         # combining comments
         all_user_comments = (user_comments | project_comments).distinct()
 
+         # setting pagination for user comments
+        comment_paginator = Paginator(all_user_comments, 5)
+        comment_page_number = self.request.GET.get('comment_page')
+        comments  = comment_paginator.get_page(comment_page_number)
+
 
          
-        context["all_user_comments"] = all_user_comments
+        context["comments"] = comments
         context["all_user_comments_count"] = all_user_comments.count()
         context["latest_notifications"] = latest_notifications[:3]
         context["notification_count"] = latest_notifications.count()
