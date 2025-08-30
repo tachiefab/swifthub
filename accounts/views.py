@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
 # from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import View, ListView
+from django.views.generic import View, ListView, DetailView
 from django.contrib.auth.decorators import login_not_required
 from projects.models import Project
 from tasks.models import Task
@@ -91,3 +91,21 @@ class MembersListView(ListView):
         context["header_text"] = "Members"
         context["title"] = "All Members"
         return context
+    
+class ProfileDetailView(DetailView):
+    model = Profile
+    template_name = "accounts/profile_detail.html"
+    context_object_name = "profile"
+
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(ProfileDetailView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Profile"
+        context["title"] = f"{self.get_object().full_name}'s Profile"
+        return context
+   
