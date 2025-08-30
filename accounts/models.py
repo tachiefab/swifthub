@@ -23,6 +23,8 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     job_title = models.CharField(max_length=255, null=True, blank=True)
     profile_picture = models.ImageField(upload_to=profile_image_path_location, blank=True, null=True)
+    education_level = models.TextField(null=True, blank=True)
+    skills = models.TextField(null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
     location = models.CharField(max_length=255, null=True, blank=True)
     phone = PhoneNumberField(null=True, blank=True, unique=True)
