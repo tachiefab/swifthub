@@ -29,23 +29,34 @@ def RegisterView(request):
 
 class DashboardView(View):
     def get(self, request, *args, **kwargs):
-        latest_projects = Project.objects.for_user(request.user)
-        latest_tasks = Task.objects.all()
-        latest_members = Profile.objects.all()
+        user = request.user
+               
+
+        if user.is_superuser:
+            latest_projects = Project.objects.all()
+            latest_tasks = Task.objects.all()
+            latest_members = Profile.objects.all()
+            team_count = Team.objects.all().count()
+        else:
+            latest_projects = Project.objects.for_user(user) 
+            latest_tasks = Task.objects.for_user(user) 
+            latest_members = Profile.objects.filter(
+                user__teams__in=user.teams.all()
+            ).distinct()
+            team_count = user.teams.all().count()
 
         
         context = {}
-        # if request.user.is_authenticated:
-        latest_notifications = request.user.notifications.unread(request.user)
+        latest_notifications = user.notifications.unread(user)
         context["latest_notifications"] = latest_notifications[:3]
         context["notification_count"] = latest_notifications.count()
         context["latest_projects"] = latest_projects[:5]
         context["latest_project_count"] = latest_projects.count()
         context["projects_near_due_date"] = latest_projects.due_in_two_days_or_less()[:5]
-        # context["latest_task_count"] = latest_tasks.count()
+        context["latest_task_count"] = latest_tasks.count()
         context["latest_members"] = latest_members[:8]
         context["latest_member_count"] = latest_members.count()
-        context["team_count"] = Team.objects.count()
+        context["team_count"] = team_count
         context["header_text"] = "Dashboard"
         context["title"] = "Dashboard"
         return render(request, "accounts/dashboard.html", context)
@@ -56,6 +67,18 @@ class MembersListView(ListView):
     context_object_name = "members"
     template_name = "accounts/profile_list.html"
     paginate_by = 6
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_superuser:
+            latest_members = Profile.objects.all()
+            return latest_members
+        else:
+            latest_members = Profile.objects.filter(
+                user__teams__in=user.teams.all()
+            ).distinct()
+            return latest_members
+
 
     def get_context_data(self, **kwargs):
         # latest notifications
