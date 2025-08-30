@@ -102,7 +102,8 @@ class ProfileDetailView(DetailView):
         # latest notifications
         context = super(ProfileDetailView, self).get_context_data(**kwargs)
         # if self.request.user.is_authenticated:
-        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        latest_notifications = self.request.user.notifications.unread(self.request.user)    
+        user_projects = Project.objects.for_user(profile.user)        
         
         context["latest_notifications"] = latest_notifications[:3]
         context["notification_count"] = latest_notifications.count()
@@ -111,6 +112,8 @@ class ProfileDetailView(DetailView):
 
         # user tasks and project count 
         context["user_tasks_count"] = Task.objects.for_user(profile.user).count()
-        context["user_projects_count"] = Project.objects.for_user(profile.user).count()
+        
+        context["user_projects_count"] = user_projects.count()
+        context["user_projects"] = user_projects
         return context
    
