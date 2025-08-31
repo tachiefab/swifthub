@@ -5,26 +5,16 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h4 class="modal-title">Task Assignmentl</h4>
+              <h4 class="modal-title">Task Assignment</h4>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
             <div class="modal-body">
 
-              <form id="taskAssignmentForm">
-                {% csrf_token %}
-                <div id="task-form-body">
-                  {{ task_assignment_form|crispy }}
-                </div>
+               <!-- Form will be loaded over here via AJAX -->
 
-                <div class="modal-footer justify-content-between">
-              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-              <input type="submit" name="task_update" value="Assign User" class="btn btn-primary"></input>
-            </div>
-
-              </form>
-
+             
             </div>
            
           </div>

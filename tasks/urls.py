@@ -1,5 +1,11 @@
 from django.urls import path
-from .views import update_task_status_ajax, create_task_ajax, get_task, update_task, assign_user_to_task
+from .views import (
+    update_task_status_ajax, 
+    create_task_ajax, get_task, 
+    update_task, 
+    assign_user_to_task, 
+    get_task_assignment_form
+    )
 
 app_name = 'tasks'
 
@@ -9,5 +15,6 @@ urlpatterns = [
     path('<uuid:task_id>/get/', get_task, name="get_task"),
     path('<uuid:task_id>/update/', update_task, name="update_task"),
     path('<uuid:task_id>/assign-user/', assign_user_to_task, name="assign-user"),
+    path('<uuid:task_id>/assignment-form/', get_task_assignment_form, name="assignment-form"),
 
 ]

@@ -56,7 +56,7 @@ class TaskUserAssignmentForm(forms.ModelForm):
     user_assigned_to = forms.ModelChoiceField(
         label=False,
         required=True,
-        queryset= User.objects.all(),
+        queryset= User.objects.none(),
         empty_label= 'Select User',
         widget=forms.Select(
             attrs={'class': 'form-control'}
@@ -65,3 +65,17 @@ class TaskUserAssignmentForm(forms.ModelForm):
     class Meta:
         model = Task
         fields = ['task_id', 'user_assigned_to']
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        task_id = self.initial.get("task_id") or self.data.get("task_id")
+        print(task_id)
+        if task_id:
+            try:
+                task = Task.objects.get(id=task_id)
+                self.fields['user_assigned_to'].queryset = task.project.team.members.all()
+            except Task.DoesNotExist:
+                self.fields['user_assigned_to'].queryset = User.objects.none()
+
+                

@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from django.views.decorators.http import require_POST
+from django.template.loader import render_to_string
 import json
 from django.http import JsonResponse
 from .models import Task
@@ -62,7 +63,7 @@ def get_task(request, task_id):
     if request.method == "GET":
          # construct a json response
          task_data =  {
-             "id": str(task.id),
+             "task_id": str(task.id),
              "name": task.name,
              "description": task.description,
             "priority": task.priority,
@@ -110,4 +111,11 @@ def assign_user_to_task(request, task_id):
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
 
 
-   
+def get_task_assignment_form(request, task_id):
+    try:
+        task = Task.objects.get(id=task_id)
+        form = TaskUserAssignmentForm(initial={'task_id': task.id})
+        html = render_to_string('tasks/task_assignment_form.html', {'form': form})
+        return JsonResponse({'html': html})
+    except Task.DoesNotExist:
+        return JsonResponse({'error': 'Task not found'}, status=404)
