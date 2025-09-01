@@ -121,7 +121,10 @@ def assign_user_to_task(request, task_id):
 def get_task_assignment_form(request, task_id):
     try:
         task = Task.objects.get(id=task_id)
-        form = TaskUserAssignmentForm(initial={'task_id': task.id})
+        form = TaskUserAssignmentForm(initial={
+            'task_id': task.id,
+            'user_assigned_to': task.user_assigned_to.id if task.user_assigned_to else None
+            })
         html = render_to_string('tasks/task_assignment_form.html', {'form': form, 'task': task})
         return JsonResponse({'html': html})
     except Task.DoesNotExist:
