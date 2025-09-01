@@ -7,27 +7,32 @@ from projects.models import Project
 
 
 @shared_task
-def create_notification(actor_username, verb, object_id):
+def create_notification(actor_username, verb, object_id, content_type_model, content_type_app_label):
     try:
         actor = User.objects.get(username=actor_username)
-        content_type = ContentType.objects.get_for_model(Project)
+        content_type = ContentType.objects.get(model=content_type_model, app_label=content_type_app_label)
 
-        project = Project.objects.get(id=object_id)
+        content_object = content_type.get_object_for_this_type(id=object_id)
 
-        # get all team members
-        members = project.team.members.exclude(id=project.owner.id)
+        # determine receipients
+        if hasattr(content_object, "team") and hasattr(content_object.team, "members"):
+           recipients = content_object.team.members.all()
+        else:
+            recipients = [content_object.user_assigned_to]
 
-        for recipient in members:
+        notification_ids = []
+        for recipient in recipients:
             notification = Notification.objects.create(
                 receipient=recipient,
                 actor=actor,
                 verb=verb,
                 content_type=content_type,
-                content_object=project,
+                content_object=content_object,
                 read=False
             )
+            notification_ids.append(notification.id)
 
-        return notification.verb
+        return notification_ids
     except User.DoesNotExist:
         return None
     except ContentType.DoesNotExist:
@@ -47,6 +52,8 @@ def notify_teams_due_projects_tasks():
             create_notification.delay(
                 actor_username=actor_username,
                 verb=verb,
-                object_id=project.id
+                object_id=project.id,
+                content_type_model = "project",
+                content_type_app_label = "projects"
             )
 

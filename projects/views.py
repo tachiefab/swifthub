@@ -42,7 +42,9 @@ class ProjectCreateView(CreateView):
         create_notification.delay(
                 actor_username=actor_username,  
                 verb=verb, 
-                object_id=project.id
+                object_id=project.id,
+                content_type_model = "project",
+                content_type_app_label = "projects"
                 )      
         return redirect(self.success_url)
 

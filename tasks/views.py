@@ -6,6 +6,7 @@ from django.http import JsonResponse
 from .models import Task
 from projects.models import Project
 from .forms import TaskUpdateForm, TaskUserAssignmentForm
+from notifications.tasks import create_notification
 
 
 @require_POST
@@ -106,6 +107,20 @@ def assign_user_to_task(request, task_id):
        if form.is_valid():
         #    save form
         task = form.save()
+
+        # send notifications to the user
+        actor_username = request.user.username
+        task_user_profile = task.user_assigned_to.profile
+        verb = f"Dear {task_user_profile.full_name}, {task.name} is assigned to you. Kindly take neccessary steps to attend to it."
+        object_id = task.id
+        
+        create_notification.delay(
+                            actor_username =actor_username, 
+                            verb=verb, 
+                            object_id=object_id, 
+                            content_type_model = "task", 
+                            content_type_app_label = "tasks"
+                            )
         return JsonResponse({
             'success': True,
             'user': {
