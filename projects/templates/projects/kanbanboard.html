@@ -50,21 +50,22 @@
             <div class="card-header">
                 <h5 class="card-title">{{ task.name }}</h5>
                 <div class="card-tools">
-                <a href="#" class="btn btn-tool btn-link task-counter"></a>
+                <a href="#" class="btn btn-tool btn-link task-counter"></a>              
+
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-pen"></i>
+                </a>
+
+                <a href="#" class="btn btn-tool">
+                    <i class="fas fa-user-plus"></i>
+                </a>
 
                 {% if task.user_assigned_to %}
                   <a href="#">
                   <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
                 </a>
                 {% endif %}
-
-                <a href="#" class="btn btn-tool">
-                    <i class="fas fa-user-plus"></i>
-                </a>
-
-                <a href="#" class="btn btn-tool">
-                    <i class="fas fa-pen"></i>
-                </a>
                 </div>
             </div> 
             
@@ -99,19 +100,19 @@
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
 
-                {% if task.user_assigned_to %}
-                  <a href="#">
-                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                 <a href="#" class="btn btn-tool">
+                    <i class="fas fa-pen"></i>
                 </a>
-                {% endif %}
 
                 <a href="#" class="btn btn-tool">
                     <i class="fas fa-user-plus"></i>
                 </a>
 
-              <a href="#" class="btn btn-tool">
-                <i class="fas fa-pen"></i>
-              </a>
+                {% if task.user_assigned_to %}
+                  <a href="#">
+                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                </a>
+                {% endif %}
             </div>
           </div>
 
@@ -145,20 +146,19 @@
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
 
-                {% if task.user_assigned_to %}
-                  <a href="#">
-                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                 <a href="#" class="btn btn-tool">
+                    <i class="fas fa-pen"></i>
                 </a>
-                {% endif %}
-
 
                 <a href="#" class="btn btn-tool">
                     <i class="fas fa-user-plus"></i>
                 </a>
 
-              <a href="#" class="btn btn-tool">
-                <i class="fas fa-pen"></i>
-              </a>
+                {% if task.user_assigned_to %}
+                  <a href="#">
+                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                </a>
+                {% endif %}
             </div>
           </div>
 
@@ -190,20 +190,19 @@
             <div class="card-tools">
               <a href="#" class="btn btn-tool btn-link">#{{ forloop.counter }}</a>
 
-                {% if task.user_assigned_to %}
-                  <a href="#">
-                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                 <a href="#" class="btn btn-tool">
+                    <i class="fas fa-pen"></i>
                 </a>
-                {% endif %}
-
 
                 <a href="#" class="btn btn-tool">
                     <i class="fas fa-user-plus"></i>
                 </a>
 
-              <a href="#" class="btn btn-tool">
-                <i class="fas fa-pen"></i>
-              </a>
+                {% if task.user_assigned_to %}
+                  <a href="#">
+                  <img src="{{ task.user_assigned_to.profile.profile_picture_url }}" height="20" width="20" class="img-circle elevation-2" alt="{{ task.user_assigned_to.profile.full_name}}">
+                </a>
+                {% endif %}
             </div>
           </div>
 
