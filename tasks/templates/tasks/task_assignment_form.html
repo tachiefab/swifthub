@@ -1,5 +1,5 @@
 
-<form id="task-assignment-form" action="{% url "tasks:assign-user" task.id %}" method="post">
+<form id="task-assignment-form" action="{% url "tasks:assign-user" task.id %}" data-task-id="{{ task.id }}" method="post">
     {% csrf_token %}
     <div clas="form-group">
         {{ form.task_id }}

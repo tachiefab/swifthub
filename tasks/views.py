@@ -106,7 +106,14 @@ def assign_user_to_task(request, task_id):
        if form.is_valid():
         #    save form
         task = form.save()
-        return JsonResponse({'success': True})          
+        return JsonResponse({
+            'success': True,
+            'user': {
+                'id': task.user_assigned_to.id,
+                'name': task.user_assigned_to.profile.full_name,
+                'profile_picture_url': task.user_assigned_to.profile.profile_picture_url
+            }
+            })          
 
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=405)
 
