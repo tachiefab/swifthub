@@ -429,10 +429,45 @@
       } else {
         document.querySelector('#taskAssignmentModal .modal-body').innerHTML = data.html;
         $('#taskAssignmentModal').modal('show');
+        
+        //submitting the form
+        teamMemberAssignmentHandler();
       }
     })
     .catch(error => console.error('Error fetching the task assignment form:', error));
     
+   }
+
+   
+   function teamMemberAssignmentHandler(){
+    const assignmentForm = document.querySelector('#task-assignment-form');
+    if (assignmentForm){
+      assignmentForm.addEventListener('submit', function (e){
+        e.preventDefault();
+        const url = this.action;
+        const formData = new FormData(this);
+
+        fetch(url, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+          },
+        })
+        .then(response => response.json())
+        .then(data =>{
+          if(data.success){
+             $('#taskAssignmentModal').modal('hide');
+          }else{
+            alert('error: ' + JSON.stringify(data.error));
+          }
+        })
+        .catch(error => console.error('Error submitting the form:', error));
+      });
+    }else{
+      console.error("Assignment form not found");
+    }
+
    }
 
 

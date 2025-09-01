@@ -115,7 +115,7 @@ def get_task_assignment_form(request, task_id):
     try:
         task = Task.objects.get(id=task_id)
         form = TaskUserAssignmentForm(initial={'task_id': task.id})
-        html = render_to_string('tasks/task_assignment_form.html', {'form': form})
+        html = render_to_string('tasks/task_assignment_form.html', {'form': form, 'task': task})
         return JsonResponse({'html': html})
     except Task.DoesNotExist:
         return JsonResponse({'error': 'Task not found'}, status=404)
