@@ -10,7 +10,7 @@
         {% comment %} {{ form.as_p }} {% endcomment %}
        <div class="card card-primary">
         <div class="card-header">
-          <h3 class="card-title">Create Teams</h3>
+          <h3 class="card-title">{{ card_title }}</h3>
 
           <div class="card-tools">
             <button type="button" class="btn btn-tool" data-card-widget="collapse" title="Collapse">
@@ -54,7 +54,7 @@
   <div class="row">
     <div class="col-md-6">
       <a href="#" class="btn btn-secondary">Cancel</a>
-      <input type="submit" value="Create Team" class="btn btn-success float-right">
+      <input type="submit" value="{{ button_text }}" class="btn btn-success float-right">
     </div>
   </div>
 </form>

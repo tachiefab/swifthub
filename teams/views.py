@@ -1,7 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from django.http import Http404
 from django.contrib import messages
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, ListView, UpdateView
 from .models import Team
 from .forms import TeamForm
 
@@ -22,6 +23,8 @@ class TeamCreateView(CreateView):
         context["notification_count"] = latest_notifications.count()
         context["header_text"] = "Team Add"
         context["title"] = "Team Add"
+        context["button_text"] = "Create Team"
+        context["card_title"] = "Create Teams"
         return context
     
     def form_valid(self, form):
@@ -74,5 +77,49 @@ class TeamListView(ListView):
         context["header_text"] = "Team List"
         context["title"] = "Team List"
         return context
+
+
+
+class TeamUpdateView(UpdateView):
+    model = Team
+    form_class = TeamForm
+    template_name = "teams/create_team.html"
+
+    def get_object(self, queryset=None):
+        # get team
+        team = get_object_or_404(Team, pk=self.kwargs['pk'])
+
+        # check permission on this team
+        if team.created_by != self.request.user:
+            raise Http404("Team not found.")
+        return team
+
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(TeamUpdateView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Team Update"
+        context["title"] = "Team Update"
+        context["button_text"] = "Update Team"
+        context["card_title"] = "Update Teams"
+        return context
+    
+    def form_valid(self, form):
+        # show message
+        messages.success(self.request, "Team updated successfully")
+        return super().form_valid(form)
+    
+    def form_invalid(self, form):
+        # show message
+        messages.error(self.request, "Please correct the errors and try again.")
+        return super().form_invalid(form)
+    
+    def get_success_url(self):
+        return reverse_lazy('teams:list')
+
 
 
