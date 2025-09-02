@@ -2,7 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import Http404
 from django.contrib import messages
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView, UpdateView
+from django.views.generic import CreateView, ListView, UpdateView, DeleteView
 from .models import Team
 from .forms import TeamForm
 
@@ -121,5 +121,39 @@ class TeamUpdateView(UpdateView):
     def get_success_url(self):
         return reverse_lazy('teams:list')
 
+
+class TeamDeleteView(DeleteView):
+    model = Team
+    template_name = 'teams/confirm_delete.html'
+    success_url = reverse_lazy('teams:list')
+
+    def get_object(self, queryset=None):
+        # get team
+        team = get_object_or_404(Team, pk=self.kwargs['pk'])
+
+        # check permission on this team
+        if team.created_by != self.request.user:
+            raise Http404("Team not found.")
+        return team
+
+
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(TeamDeleteView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Delete Team"
+        return context
+    
+    def post(self, request, *args, **kwargs):
+        # get team and check permissions
+        team = self.get_object()
+
+        messages.success(request, f"The team {team.name} is deleted successfully.")
+        return super().post(request, *args, **kwargs)
+    
 
 
