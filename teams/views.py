@@ -1,3 +1,78 @@
 from django.shortcuts import render
+from django.contrib import messages
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, ListView
+from .models import Team
+from .forms import TeamForm
 
-# Create your views here.
+
+class TeamCreateView(CreateView):
+    model = Team
+    form_class = TeamForm
+    template_name = "teams/create_team.html"
+    success_url = reverse_lazy('teams:list')
+
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(TeamCreateView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Team Add"
+        context["title"] = "Team Add"
+        return context
+    
+    def form_valid(self, form):
+        # set creator
+        form.instance.created_by = self.request.user
+
+        # set team lead if not provided
+        if not form.cleaned_data['team_lead']:
+            form.instance.team_lead = self.request.user
+
+        messages.success(self.request, "Team created successfully")
+        return super().form_valid(form)
+    
+    def form_invalid(self, form):
+        messages.error(self.request, "There was an error creating team")
+        return super().form_invalid(form)
+        
+
+
+class TeamListView(ListView):
+    model = Team
+    template_name = 'teams/team_list.html'
+    context_object_name = 'teams'
+    paginate_by = 5
+
+
+    def get_queryset(self):
+        # user created teams
+        user = self.request.user
+        if user.is_superuser:
+            user_teams = Team.objects.all()
+        else:
+            user_created_teams = Team.objects.filter(created_by=user)
+            user_belonged_teams = Team.objects.filter(members=user)
+
+            teams = user_created_teams | user_belonged_teams
+            user_teams = teams.distinct()
+
+        return user_teams
+
+
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(TeamListView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Team List"
+        context["title"] = "Team List"
+        return context
+
+
