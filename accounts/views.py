@@ -2,16 +2,16 @@ from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
-from django.views.generic import View, ListView, DetailView
+from django.views.generic import View, ListView, DetailView, UpdateView
 from django.contrib.auth.decorators import login_not_required
 from django.contrib.auth.views import PasswordChangeView
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from projects.models import Project
 from tasks.models import Task
 from .models import Profile
 # from notifications.models import Notifiction 
 from teams.models import Team
-from .forms import RegisterForm
+from .forms import RegisterForm, ProfileUpdateForm
 from comments.models import Comment
 
 
@@ -161,3 +161,23 @@ class ProfileDetailView(DetailView):
         context["page_obj"] = page_obj
         return context
    
+
+class ProfileUpdateView(UpdateView):
+    model = Profile
+    form_class = ProfileUpdateForm
+    template_name = 'accounts/profile_update.html'
+
+    def get_success_url(self):
+        return reverse('accounts:profile-detail', kwargs={'pk': self.request.user.profile.pk})
+    
+    def get_context_data(self, **kwargs):
+        # latest notifications
+        context = super(ProfileUpdateView, self).get_context_data(**kwargs)
+        # if self.request.user.is_authenticated:
+        latest_notifications = self.request.user.notifications.unread(self.request.user)            
+        
+        context["latest_notifications"] = latest_notifications[:3]
+        context["notification_count"] = latest_notifications.count()
+        context["header_text"] = "Update Profile"
+        context["title"] = "Update Profile"
+        return context
