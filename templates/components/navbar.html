@@ -75,6 +75,11 @@
                 </a>
                 <div class="dropdown-divider"></div>
 
+                <a href="{% url "accounts:password-change" %}" class="dropdown-item">
+                  <i class="fas fa-lock mr-2"></i> Change Password
+                </a>
+                <div class="dropdown-divider"></div>
+
               <form action="{% url "logout" %}" method="post">
                 {% csrf_token %}
                   <button  class="dropdown-item">

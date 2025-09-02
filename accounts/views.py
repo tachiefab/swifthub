@@ -4,6 +4,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
 from django.views.generic import View, ListView, DetailView
 from django.contrib.auth.decorators import login_not_required
+from django.contrib.auth.views import PasswordChangeView
+from django.urls import reverse_lazy
 from projects.models import Project
 from tasks.models import Task
 from .models import Profile
@@ -28,6 +30,12 @@ def RegisterView(request):
         form = RegisterForm()
 
     return render(request, 'registration/register.html', {'form':form})
+
+
+class PasswordChangeView(PasswordChangeView):
+    template_name = 'registration/password_change_form.html'
+    success_url = reverse_lazy('password_change_done')
+
 
 class DashboardView(View):
     def get(self, request, *args, **kwargs):
